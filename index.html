@@ -21,7 +21,7 @@ img { max-width: 100%; height: auto; }
 <body>
 <!-- Antropocēns -->
 <h1>Noslēpumainās kartes meklējumi</h1>
-<p id="noteikumi">Atrodi noslēpto karti vienā no piecām vietām, nepārsniedzot 3 gājienus.</p>
+<p id="noteikumi">Atrodi noslēpto karti vienā no piecām vietām, nepārsniedzot 3 gājienus. Uzvara dod 35 punktus 1. gājienā, 25 punktus 2. gājienā vai 15 punktus 3. gājienā.</p>
 <div class="panelis">
   <label for="vards">Kartes meklētāja vārds</label>
   <input id="vards" value="Marta">
@@ -63,18 +63,21 @@ function izveleties(vieta) {
   const speletajs = document.getElementById("vards").value;
   gajieni = gajieni + 1;
   const atlikusie = gajienuLimits - gajieni;
+  // === 2. UZDEVUMS — PAPILDINI ŠEIT: ieraksti izvēlēto vietu maršrutā ===
+  apmekletas.push(vieta);
   let zina = "";
 
+  // === 2. UZDEVUMS — MAINI ŠEIT: punktu formula un trīs iznākumu paziņojumi ===
   if (vieta === dargumuVieta) {
-    punkti = 10;
-    zina = "Uzvara! " + speletajs + " atrada karti vietā: " + vieta + "!";
+    punkti = atlikusie * 10 + 15;
+    zina = "Uzvara, " + speletajs + "! Tu atradi karti vietā " + vieta + " un saņēmi " + punkti + " punktus " + gajieni + ". gājienā!";
     beigas = true;
   } else if (gajieni >= gajienuLimits) {
     punkti = 0;
-    zina = "Spēle galā, " + speletajs + "! Gājieni beigušies.";
+    zina = "Spēle galā, " + speletajs + "! Karte palika noslēpta, un visi gājieni ir iztērēti.";
     beigas = true;
   } else {
-    zina = "Šeit karte nav (" + vieta + "). Atlikuši gājieni: " + atlikusie;
+    zina = "Šajā vietā, " + vieta + ", kartes nav. Atlikuši " + atlikusie + " gājieni; turpini!";
   }
 
   document.getElementById("atbilde").textContent = zina;
